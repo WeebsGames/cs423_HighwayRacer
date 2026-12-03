@@ -22919,6 +22919,11 @@ MonoBehaviour:
   - start
   - race
   - proceed
+  - get in the car
+  - continue
+  - go
+  - forward
+  - forwards
 --- !u!4 &1424560292
 Transform:
   m_ObjectHideFlags: 0
