@@ -17,7 +17,7 @@
         Their overlays are empty while ready or active, then fill completely when
         the effect ends and drain to empty as the cooldown finishes.
 
-To play the game, you must have an android device. The current build of the game is labeled android_test.apk. Open the apk on your android device to play the game.
+To play the game, you must have an android device. The current build of the game is labeled VoiceRacer.apk. Open the apk on your android device to play the game.
 
 
 
