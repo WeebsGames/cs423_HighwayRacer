@@ -11,6 +11,9 @@ public class CarController : MonoBehaviour
     public float steeringDeadZone = 2f;
     public float accelerationDeadZone = 5f;
     public float inputSmoothing = 10f;
+    [Tooltip("Also steer by tipping the left/right ends of the phone up and down, in addition to rotating it like a steering wheel.")]
+    public bool useSecondSteeringAxis = true;
+    public bool invertSecondSteeringAxis = false;
     public GameObject shield;
     public GameObject siren;
 
@@ -182,6 +185,13 @@ public class CarController : MonoBehaviour
         float steeringAngle = Mathf.Atan2(deviceUp.x, deviceUp.y) * Mathf.Rad2Deg;
         float accelerationAngle = Mathf.Atan2(-deviceForward.y,
             Mathf.Sqrt(deviceForward.x * deviceForward.x + deviceForward.z * deviceForward.z)) * Mathf.Rad2Deg;
+        if (useSecondSteeringAxis)
+        {
+            // Rotation about the screen's vertical axis: right end of the phone dipping steers right.
+            float endTiltAngle = Mathf.Atan2(-deviceForward.x,
+                Mathf.Sqrt(deviceForward.y * deviceForward.y + deviceForward.z * deviceForward.z)) * Mathf.Rad2Deg;
+            steeringAngle += invertSecondSteeringAxis ? -endTiltAngle : endTiltAngle;
+        }
 
         Vector2 targetInput = new Vector2(
             NormalizeTilt(steeringAngle, steeringDeadZone, fullSteeringTilt),
